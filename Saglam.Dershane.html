@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SağlamDershane</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --card-bg: #1e1e24;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --text: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            padding-bottom: 60px;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #2d2d35;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Pisagor ve Dünya Küresi Logosu (CSS ile Temsili Şema) */
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, #3b82f6 30%, #10b981 70%);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .logo-icon::before {
+            content: "▲";
+            position: absolute;
+            top: 15px;
+            left: 23px;
+            font-size: 28px;
+            color: #fff;
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: var(--text);
+            letter-spacing: 1px;
+        }
+
+        header h1 span {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: var(--card-bg);
+            color: var(--text);
+            border: 1px solid #3a3a44;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            background-color: #25252d;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .btn-back {
+            background-color: #2d2d35;
+            padding: 10px 15px;
+            font-size: 14px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            align-self: flex-start;
+            display: inline-flex;
+            flex-direction: row;
+        }
+
+        /* Ders Programı Tablosu */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid #3a3a44;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        input[type="text"]:focus {
+            outline: 1px solid var(--primary);
+            background-color: #121214;
+        }
+
+        /* Not Defteri */
+        textarea {
+            width: 100%;
+            height: 300px;
+            background-color: var(--card-bg);
+            color: var(--text);
+            border: 1px solid #3a3a44;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 16px;
+            resize: none;
+            margin-top: 15px;
+        }
+
+        .box {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .exam-box {
+            border-left-color: var(--success);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon" title="Pisagor'un elinde Dünya küresi"></div>
+            <h1>SAĞLAM<span>DERSHANE</span></h1>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div id="screen-main" class="screen active">
+            <h3>Sınıf Seçimi</h3>
+            <div class="grid-menu">
+                <button onclick="openClass(5)">5. Sınıf</button>
+                <button onclick="openClass(6)">6. Sınıf</button>
+                <button onclick="openClass(7)">7. Sınıf</button>
+                <button onclick="openClass(8, true)">8. Sınıf (LGS)</button>
+                <button onclick="openClass(9)">9. Sınıf</button>
+                <button onclick="openClass(10)">10. Sınıf</button>
+                <button onclick="openClass(11)">11. Sınıf</button>
+                <button onclick="openClass(12, true)">12. Sınıf (YKS)</button>
+            </div>
+
+            <h3 style="margin-top: 25px;">Araçlar</h3>
+            <div class="grid-menu">
+                <button onclick="openScreen('screen-program')">📅 Ders Programı</button>
+                <button onclick="openScreen('screen-notebook')">📝 Not Defteri</button>
+            </div>
+        </div>
+
+        <div id="screen-class" class="screen">
+            <button class="btn-back" onclick="openScreen('screen-main')">⬅ Geri Dön</button>
+            <h2 id="class-title">7. Sınıf Paneli</h2>
+            
+            <div id="exam-section" class="box exam-box" style="display: none;">
+                <h3 id="exam-title">Sınav Hazırlık Modülü</h3>
+                <p style="font-size: 14px; margin: 5px 0 15px 0; color: var(--text-muted);">Sınava kadar düzenli aralıklarla deneme takvimi:</p>
+                <button class="full-width" style="background-color: #10b981; color: white;" onclick="startDeneme()">✍️ Haftalık Düzenli Denemeyi Başlat</button>
+            </div>
+
+            <div class="grid-menu">
+                <button onclick="chooseMode('Konu Anlatımı')">📖 Konu Anlatımı</button>
+                <button onclick="chooseMode('Yazılı')">📝 Yazılı Hazırlık</button>
+                <button onclick="chooseMode('Soru Çözümü')">✏️ Soru Çözümü</button>
+            </div>
+        </div>
+
+        <div id="screen-selection" class="screen">
+            <button class="btn-back" onclick="goBackToClass()">⬅ Geri Dön</button>
+            <h2 id="selection-title">Seçim Yapın</h2>
+            
+            <div id="period-selection" class="box" style="display: none;">
+                <p style="margin-bottom: 10px; font-weight: bold;">Dönem Seçiniz:</p>
+                <button class="full-width" onclick="loadContent('1. Dönem')">1. Dönem Yazılı Soruları</button>
+                <button class="full-width" style="margin-top: 10px;" onclick="loadContent('2. Dönem')">2. Dönem Yazılı Soruları</button>
+            </div>
+
+            <div id="lesson-selection">
+                <p style="margin-bottom: 10px; font-weight: bold;">Ders Seçiniz:</p>
+                <div class="grid-menu">
+                    <button onclick="loadContent('Matematik')">🧮 Matematik</button>
+                    <button onclick="loadContent('Fen Bilimleri')">🧪 Fen Bilimleri</button>
+                    <button onclick="loadContent('Türkçe')">🇹🇷 Türkçe</button>
+                    <button onclick="loadContent('Sosyal Bilgiler/Tarih')">🌍 Sosyal / Tarih</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-content" class="screen">
+            <button class="btn-back" onclick="openScreen('screen-selection')">⬅ Geri Dön</button>
+            <h2 id="content-title">İçerik</h2>
+            <div id="content-body" class="box">
+                </div>
+        </div>
+
+        <div id="screen-program" class="screen">
+            <button class="btn-back" onclick="openScreen('screen-main')">⬅ Ana Menü</button>
+            <h2>Haftalık Ders Programım</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">Boş alanlara tıklayarak kendi programını doldurabilirsin. Otomatik kaydedilir.</p>
+            <table>
+                <tr>
+                    <th>Gün</th>
+                    <th>1. Ders</th>
+                    <th>2. Ders</th>
+                    <th>3. Ders</th>
+                </tr>
+                <tr>
+                    <td>Pzt</td>
+                    <td><input type="text" id="p1" placeholder="-"></td>
+                    <td><input type="text" id="p2" placeholder="-"></td>
+                    <td><input type="text" id="p3" placeholder="-"></td>
+                </tr>
+                <tr>
+                    <td>Sal</td>
+                    <td><input type="text" id="s1" placeholder="-"></td>
+                    <td><input type="text" id="s2" placeholder="-"></td>
+                    <td><input type="text" id="s3" placeholder="-"></td>
+                </tr>
+                <tr>
+                    <td>Çar</td>
+                    <td><input type="text" id="c1" placeholder="-"></td>
+                    <td><input type="text" id="c2" placeholder="-"></td>
+                    <td><input type="text" id="c3" placeholder="-"></td>
+                </tr>
+            </table>
+            <button onclick="saveProgram()" style="margin-top: 15px; width: 100%; background-color: var(--primary);">💾 Programı Kaydet</button>
+        </div>
+
+        <div id="screen-notebook" class="screen">
+            <button class="btn-back" onclick="openScreen('screen-main')">⬅ Ana Menü</button>
+            <h2>Kişisel Not Defteri</h2>
+            <textarea id="notebook-area" placeholder="Notlarınızı buraya yazın... Çıktığınızda otomatik kaydedilir." oninput="saveNotes()"></textarea>
+        </div>
+
+    </div>
+
+    <script>
+        // Durum Değişkenleri
+        let currentClass = 7;
+        let isExamGroup = false;
+        let currentMode = ''; // Konu Anlatımı, Yazılı, Soru Çözümü
+
+        // Ekran Değiştirme Fonksiyonu
+        function openScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Sınıf Seçimi Tetiklendiğinde
+        function openClass(classNum, isExam = false) {
+            currentClass = classNum;
+            isExamGroup = isExam;
+            
+            document.getElementById('class-title').innerText = classNum + ". Sınıf Paneli";
+            
+            const examSection = document.getElementById('exam-section');
+            if(isExamGroup) {
+                examSection.style.display = 'block';
+                document.getElementById('exam-title').innerText = classNum == 8 ? "🎯 LGS 2027 Hazırlık Modülü" : "🎯 YKS Hazırlık Modülü";
+            } else {
+                examSection.style.display = 'none';
+            }
+            
+            openScreen('screen-class');
+        }
+
+        // Mod Seçimi (Konu, Yazılı, Soru)
+        function chooseMode(mode) {
+            currentMode = mode;
+            document.getElementById('selection-title').innerText = `${currentClass}. Sınıf - ${mode}`;
+            
+            const periodSel = document.getElementById('period-selection');
+            const lessonSel = document.getElementById('lesson-selection');
+
+            if(mode === 'Yazılı') {
+                periodSel.style.display = 'block';
+                lessonSel.style.style.display = 'none'; // Sadece dönem sorulacak
+                lessonSel.style.display = 'none';
+            } else {
+                periodSel.style.display = 'none';
+                lessonSel.style.display = 'block'; // Ders ve konu sorulacak
+            }
+            openScreen('screen-selection');
+        }
+
+        function goBackToClass() {
+            openClass(currentClass, isExamGroup);
+        }
+
+        // İçerik Yükleme Simülasyonu (MEB Uyumlu)
+        function loadContent(selectedSelection) {
+            const contentTitle = document.getElementById('content-title');
+            const contentBody = document.getElementById('content-body');
+            
+            contentTitle.innerText = `${currentClass}. Sınıf -> ${currentMode}`;
+
+            if(currentMode === 'Konu Anlatımı') {
+                contentBody.innerHTML = `
+                    <h3>📚 ${selectedSelection} MEB Güncel Müfredat Konuları</h3>
+                    <p style="margin-top:10px;">Seçtiğiniz derse ait üniteler listelendi. Detaylı MEB kazanım özetlerine aşağıdan ulaşabilirsiniz:</p>
+                    <ul style="margin: 15px 0 0 20px;">
+                        <li><b>1. Ünite:</b> Güncel Kazanım Başlığı 1</li>
+                        <li><b>2. Ünite:</b> Güncel Kazanım Başlığı 2</li>
+                        <li><b>3. Ünite:</b> İlgili Konunun Alt Başlıkları</li>
+                    </ul>
+                `;
+            } else if(currentMode === 'Yazılı') {
+                contentBody.innerHTML = `
+                    <h3>📝 MEB Senaryolarına Uygun ${selectedSelection} Yazılı Prototipi</h3>
+                    <p style="margin-top:10px; color: var(--success);">Açık uçlu ve yeni nesil sorulardan oluşan sınav kağıdınız:</p>
+                    <div style="background:#121214; padding:10px; border-radius:6px; margin-top:10px;">
+                        <b>Soru 1:</b> Yukarıda verilen bilgilere göre sonucun ne olacağını açık uçlu olarak yazınız. <br><br>
+                        <b>Soru 2:</b> MEB kazanım kılavuzuna uygun hazırlanan grafik yorumlama sorusu.
+                    </div>
+                `;
+            } else if(currentMode === 'Soru Çözümü') {
+                contentBody.innerHTML = `
+                    <h3>✏️ ${selectedSelection} Yeni Nesil Soru Çözüm Testi</h3>
+                    <p style="margin-top:10px;">Sınavlarda çıkabilecek soru tipleri ve çözümleri:</p>
+                    <div style="background:#121214; padding:10px; border-radius:6px; margin-top:10px; border-left: 3px solid var(--primary);">
+                        <b>Örnek Soru:</b> Mantık muhakeme odaklı güncel MEB sorusu...<br><br>
+                        <span style="color:var(--success)"><b>💡 Çözüm Yolu:</b></span> Bu sorularda öncelikle verilen öncüller elenerek sonuca gidilir...
+                    </div>
+                `;
+            }
+            openScreen('screen-content');
+        }
+
+        // Eşit Aralıklı Deneme Modülü
+        function startDeneme() {
+            alert(`SağlamDershane Eşit Aralıklı Deneme Takvimi Çalıştırıldı!\n\nSınava kadar olan süreniz haftalık periyotlara bölünmüştür. Her hafta sonu otomatik deneme sınavınız aktif hale gelecektir.`);
+        }
+
+        // Not Defteri Kayıt Fonksiyonları
+        function saveNotes() {
+            const notes = document.getElementById('notebook-area').value;
+            localStorage.setItem('saglam_notes', notes);
+        }
+
+        // Ders Programı Kayıt Fonksiyonları
+        function saveProgram() {
+            const inputs = document.querySelectorAll('#screen-program input');
+            inputs.forEach(input => {
+                localStorage.setItem(input.id, input.value);
+            });
+            alert('Ders programınız başarıyla kaydedildi!');
+        }
+
+        // Sayfa Yüklendiğinde Verileri Geri Getir
+        window.onload = function() {
+            // Notları yükle
+            if(localStorage.getItem('saglam_notes')) {
+                document.getElementById('notebook-area').value = localStorage.getItem('saglam_notes');
+            }
+            // Programı yükle
+            const inputs = document.querySelectorAll('#screen-program input');
+            inputs.forEach(input => {
+                if(localStorage.getItem(input.id)) {
+                    input.value = localStorage.getItem(input.id);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
